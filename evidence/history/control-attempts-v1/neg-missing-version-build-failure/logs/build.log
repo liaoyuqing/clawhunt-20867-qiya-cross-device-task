@@ -1,0 +1,21 @@
+$ pnpm build
+exit=2 durationMs=6468
+--- stdout ---
+Scope: 4 of 5 workspace projects
+packages/domain build$ tsc -p tsconfig.json
+packages/contracts build$ tsc -p tsconfig.json
+packages/domain build: Done
+packages/contracts build: Done
+apps/api build$ tsc -p tsconfig.json
+apps/web build$ tsc -p tsconfig.json --noEmit && vite build
+apps/api build: src/server.ts(127,119): error TS2304: Cannot find name 'newVersion'.
+apps/api build: Failed
+<TARGET>\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @qiya/api@1.4.0 build: `tsc -p tsconfig.json`
+Exit status 2
+apps/web build: vite v7.1.3 building for production...
+[ELIFECYCLE] Command failed with exit code 2.
+
+--- stderr ---
+$ pnpm -r build
+

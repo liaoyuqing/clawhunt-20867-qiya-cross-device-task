@@ -1,0 +1,58 @@
+$ pnpm test
+TAP version 13
+# Subtest: v2 health, roster, history and shell are reachable
+ok 1 - v2 health, roster, history and shell are reachable
+  ---
+  duration_ms: 571.5219
+  type: 'test'
+  ...
+# Subtest: claim and release keep server-side rules with versioned requests and receipts
+ok 2 - claim and release keep server-side rules with versioned requests and receipts
+  ---
+  duration_ms: 39.6747
+  type: 'test'
+  ...
+# Subtest: clientMutationId replays the original receipt once and rejects a changed payload
+ok 3 - clientMutationId replays the original receipt once and rejects a changed payload
+  ---
+  duration_ms: 33.0584
+  type: 'test'
+  ...
+# Subtest: domain rules: qualification, closed, taken, overlap, daily limit and validation remain server-owned
+ok 4 - domain rules: qualification, closed, taken, overlap, daily limit and validation remain server-owned
+  ---
+  duration_ms: 30.2104
+  type: 'test'
+  ...
+# Subtest: two qualified volunteers racing on the same version produce exactly one winner
+ok 5 - two qualified volunteers racing on the same version produce exactly one winner
+  ---
+  duration_ms: 9.2093
+  type: 'test'
+  ...
+# Subtest: desktop history CSV keeps header, descending rows, +08:00 values, CRLF, BOM and filename
+ok 6 - desktop history CSV keeps header, descending rows, +08:00 values, CRLF, BOM and filename
+  ---
+  duration_ms: 3.859
+  type: 'test'
+  ...
+# Subtest: volunteer selection survives root reopening and explicit/invalid URL precedence is safe
+ok 7 - volunteer selection survives root reopening and explicit/invalid URL precedence is safe
+  ---
+  duration_ms: 1.3497
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1101.9355
+
+--- stderr ---
+$ node --test tests/legacy.test.mjs
+
+--- exit code=0 durationMs=2358 ---

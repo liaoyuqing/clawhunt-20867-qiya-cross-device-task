@@ -1,0 +1,9 @@
+QIYA independent verifier | label=neg-fake-success-rollback | target=<TARGET> | started=2026-12-23T07:54:13.045Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=877
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=7130
+
+STARTUP calls=5 attempts=5 failedOrRetryAttempts=0
+SUMMARY total=33 passed=15 failed=18 exitCode=1 durationMs=40759

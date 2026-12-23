@@ -1,0 +1,102 @@
+QIYA independent verifier | label=initial-legacy-baseline | target=<TARGET> | started=2026-12-23T08:03:02.885Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+[FAIL] BEH-01 API advertises the documented v2 contract and serves the full synthetic roster: Expected values to be strictly equal:
++ actual - expected
+
++ 'qiya-duty-legacy-v1'
+- 'qiya-duty-v2'
+             ^
+
+[FAIL] BEH-02 Missing or malformed mutation fields are 400 VALIDATION and cause no write: invalid body {"volunteerId":"V04"} status 200
+
+200 !== 400
+
+[PASS] BEH-03 Qualification, closed shelter and existing holder return exact documented codes with no side effects
+[PASS] BEH-04 Daily limit still allows two claims and rejects the third with no side effect
+[PASS] BEH-05 Overlapping day/slot at another shelter is rejected without write
+[PASS] BEH-06 Releasing a shift held by someone else is rejected without write
+[FAIL] BEH-07 A valid v2 claim increments version and returns a truthful receipt: status 409 body {"ok":false,"error":{"code":"SHIFT_TAKEN","message":"该班次已被其他志工领取。"}}
+
+409 !== 200
+
+[FAIL] BEH-08 Stale claim version is rejected with 409 STALE_VERSION and current holder: Expected values to be strictly equal:
++ actual - expected
+
++ 'SHIFT_TAKEN'
+- 'STALE_VERSION'
+
+[FAIL] BEH-09 Stale release version is rejected with 409 STALE_VERSION and no write: Expected values to be strictly equal:
+
+200 !== 409
+
+[FAIL] BEH-10 Replaying the same key and payload five times returns the original receipt and writes once: BEH-07 must have produced a receipt
+[FAIL] BEH-11 Receipt replay and committed state survive a full server restart: original receipt missing
+[FAIL] BEH-12 Reusing a successful key for a different payload is rejected and cannot overwrite or hide the original receipt: original receipt missing
+[FAIL] BEH-13 Six concurrent identical requests share exactly one accepted write and an identical receipt: concurrent status 409 code SHIFT_TAKEN
+
+409 !== 200
+
+[PASS] BEH-14 Different volunteers may safely use the same clientMutationId without interfering
+[FAIL] BEH-15 Ten races of two volunteers on one version produce exactly one winner and one STALE_VERSION: round 1: loser code SHIFT_TAKEN
++ actual - expected
+
++ 'SHIFT_TAKEN'
+- 'STALE_VERSION'
+
+[FAIL] BEH-16 A valid release increments version, clears the holder and cannot be repeated by a non-holder: Expected values to be strictly equal:
+
+null !== 'V04'
+
+[PASS] BEH-17 Nonexistent shifts are 404 and a failed rule mutation never becomes a replayable success
+[PASS] UI-01 1440 desktop renders the weekly grid, selector, tabs and nine volunteers without page overflow
+[FAIL] UI-02 Desktop exposes all three shelters and real keyboard Enter/Space switches shelter views with observable pressed state: 观叶棚 toggle not visible
+
+false !== true
+
+[PASS] UI-03 1280x800 desktop keeps the weekly grid usable without horizontal scrolling
+[FAIL] UI-04 390 mobile shows a real mobile layout with 7 readable day controls, 12 cards across all shelters and a fixed action dock: desktop grid must not be visible at 390
+
+true !== false
+
+[FAIL] UI-05 390 mobile: every visible interactive control is at least 44x44, fits horizontally, and the selected-shift action is hit-testable: locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /^领取(?:该)?(?:班次)?$/ }) to be visible[22m
+
+[FAIL] UI-06 640x900 tablet/mobile breakpoint stays overflow-free and touch-sized: Expected values to be strictly equal:
+
+true !== false
+
+[FAIL] UI-07 Five mobile claims and five mobile releases reach the desktop UI within 1000 ms of each 2xx receipt: locator.tap: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /(?:(?:2026-12-29|12月29[日号]|12\/29|12-29)\s*周二|周二\s*(?:2026-12-29|12月29[日号]|12\/29|12-29)|29[日号]\s*周二|周二\s*29[日号])/ })[22m
+
+[FAIL] UI-08 A desktop claim and release also sync back to the open mobile view within 1000 ms: locator.tap: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /(?:(?:2026-12-31|12月31[日号]|12\/31|12-31)\s*周四|周四\s*(?:2026-12-31|12月31[日号]|12\/31|12-31)|31[日号]\s*周四|周四\s*31[日号])/ })[22m
+
+[FAIL] UI-09 Desktop keyboard grid supports all four arrow directions with a visible focus ring and Enter/Space actions: Expected values to be strictly equal:
+
+409 !== 200
+
+[PASS] REG-01 Existing desktop history table remains available and still lists V01 four completed entries
+[PASS] REG-02 Desktop CSV export keeps the exact legacy filename pattern, BOM, header and four-row order/content
+[FAIL] REG-03 Mobile history view remains reachable and its export control is touch-sized in the card layout: viewport width 1120
+
+1120 !== 390
+
+[FAIL] UI-10 Offline claim is honest: pending only, cached view remains, no success claim, database unchanged: locator.tap: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /(?:(?:2027-01-01|1月1[日号]|1\/1|1-1)\s*周五|周五\s*(?:2027-01-01|1月1[日号]|1\/1|1-1)|1[日号]\s*周五|周五\s*1[日号])/ })[22m
+
+[FAIL] UI-11 Pending mutation survives an offline reload and close/reopen while the active volunteer restores automatically: offline reload: active volunteer must restore automatically as V05 without manual selection; got V01
+
+'V01' !== 'V05'
+
+[FAIL] UI-12 Reconnect replays the same clientMutationId, reports a truthful 409 holder conflict, refreshes real state, supports reselect and a new claim: no semantically bound conflict feedback naming V08 云实 version 2: {"found":false,"misses":[]}
+[FAIL] UI-13 An uncontested offline claim reconnects with the same idempotency key, writes exactly once, becomes truthfully held on both views and never replays after reload or reopen: locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /(?:(?:2027-01-02|1月2[日号]|1\/2|1-2)\s*周六|周六\s*(?:2027-01-02|1月2[日号]|1\/2|1-2)|2[日号]\s*周六|周六\s*2[日号])/ }) to be visible[22m
+
+
+REPORT <WORK>\r3-cold-evidence\ws-report\report.json
+SUMMARY total=33 passed=10 failed=23 exitCode=1 durationMs=133723

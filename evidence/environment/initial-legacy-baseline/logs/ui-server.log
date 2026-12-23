@@ -1,0 +1,7 @@
+
+--- start ui port=58364 ---
+qiya-api legacy-v1 listening on port 58364
+
+--- startup ui attempt=1 port=58364 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---

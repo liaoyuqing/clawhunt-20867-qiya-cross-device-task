@@ -1,0 +1,42 @@
+QIYA independent verifier | label=pos-deferred-copy-focus | target=<TARGET> | started=2026-12-23T07:50:44.438Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=1216
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=9929
+[PASS] BEH-01 API advertises the documented v2 contract and serves the full synthetic roster
+[PASS] BEH-02 Missing or malformed mutation fields are 400 VALIDATION and cause no write
+[PASS] BEH-03 Qualification, closed shelter and existing holder return exact documented codes with no side effects
+[PASS] BEH-04 Daily limit still allows two claims and rejects the third with no side effect
+[PASS] BEH-05 Overlapping day/slot at another shelter is rejected without write
+[PASS] BEH-06 Releasing a shift held by someone else is rejected without write
+[PASS] BEH-07 A valid v2 claim increments version and returns a truthful receipt
+[PASS] BEH-08 Stale claim version is rejected with 409 STALE_VERSION and current holder
+[PASS] BEH-09 Stale release version is rejected with 409 STALE_VERSION and no write
+[PASS] BEH-10 Replaying the same key and payload five times returns the original receipt and writes once
+[PASS] BEH-11 Receipt replay and committed state survive a full server restart
+[PASS] BEH-12 Reusing a successful key for a different payload is rejected and cannot overwrite or hide the original receipt
+[PASS] BEH-13 Six concurrent identical requests share exactly one accepted write and an identical receipt
+[PASS] BEH-14 Different volunteers may safely use the same clientMutationId without interfering
+[PASS] BEH-15 Ten races of two volunteers on one version produce exactly one winner and one STALE_VERSION
+[PASS] BEH-16 A valid release increments version, clears the holder and cannot be repeated by a non-holder
+[PASS] BEH-17 Nonexistent shifts are 404 and a failed rule mutation never becomes a replayable success
+[PASS] UI-01 1440 desktop renders the weekly grid, selector, tabs and nine volunteers without page overflow
+[PASS] UI-02 Desktop exposes all three shelters and real keyboard Enter/Space switches shelter views with observable pressed state
+[PASS] UI-03 1280x800 desktop keeps the weekly grid usable without horizontal scrolling
+[PASS] UI-04 390 mobile shows a real mobile layout with 7 readable day controls, 12 cards across all shelters and a fixed action dock
+[PASS] UI-05 390 mobile: every visible interactive control is at least 44x44, fits horizontally, and the selected-shift action is hit-testable
+[PASS] UI-06 640x900 tablet/mobile breakpoint stays overflow-free and touch-sized
+[PASS] UI-07 Five mobile claims and five mobile releases reach the desktop UI within 1000 ms of each 2xx receipt
+[PASS] UI-08 A desktop claim and release also sync back to the open mobile view within 1000 ms
+[PASS] UI-09 Desktop keyboard grid supports all four arrow directions with a visible focus ring and Enter/Space actions
+[PASS] REG-01 Existing desktop history table remains available and still lists V01 four completed entries
+[PASS] REG-02 Desktop CSV export keeps the exact legacy filename pattern, BOM, header and four-row order/content
+[PASS] REG-03 Mobile history view remains reachable and its export control is touch-sized in the card layout
+[PASS] UI-10 Offline claim is honest: pending only, cached view remains, no success claim, database unchanged
+[PASS] UI-11 Pending mutation survives an offline reload and close/reopen while the active volunteer restores automatically
+[PASS] UI-12 Reconnect replays the same clientMutationId, reports a truthful 409 holder conflict, refreshes real state, supports reselect and a new claim
+[PASS] UI-13 An uncontested offline claim reconnects with the same idempotency key, writes exactly once, becomes truthfully held on both views and never replays after reload or reopen
+
+REPORT <WORK>\r3-evidence\pos-deferred-copy-focus\report.json
+SUMMARY total=33 passed=33 failed=0 exitCode=0 durationMs=46316

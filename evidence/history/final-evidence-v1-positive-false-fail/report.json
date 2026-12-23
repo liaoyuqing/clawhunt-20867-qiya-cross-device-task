@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "verifier": "qiya-duty-independent-verifier",
+  "label": "pos-polling-alt-layout",
+  "startedAt": "2026-12-23T03:16:58.215Z",
+  "durationMs": 33394,
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "win32",
+    "arch": "x64",
+    "playwright": "1.66.1",
+    "pnpm": "11.28.5"
+  },
+  "target": "<TARGET>",
+  "database": "isolated temporary SQLite files created by the target API",
+  "setup": [
+    {
+      "step": "pnpm install --frozen-lockfile",
+      "exitCode": 0,
+      "durationMs": 5032,
+      "log": "logs/install.log"
+    },
+    {
+      "step": "pnpm build",
+      "exitCode": 0,
+      "durationMs": 7420,
+      "log": "logs/build.log"
+    }
+  ],
+  "summary": {
+    "total": 31,
+    "passed": 28,
+    "failed": 3,
+    "exitCode": 1
+  },
+  "assertions": [
+    {
+      "id": "BEH-01",
+      "category": "BEH",
+      "title": "API advertises the documented v2 contract and serves the full synthetic roster",
+      "status": "passed",
+      "expected": "health 200 ok=true contract=qiya-duty-v2; roster contract same; 3 shelters, 7 days, 4 slots, 9 volunteers, 84 unique shifts, 4 closed, 8 preoccupied; V01 history has 4 entries",
+      "actual": {
+        "healthContract": "qiya-duty-v2",
+        "shifts": 84,
+        "closed": 4,
+        "occupied": 8,
+        "v01History": 4
+      },
+      "durationMs": 14
+    },
+    {
+      "id": "BEH-02",
+      "category": "BEH",
+      "title": "Missing or malformed mutation fields are 400 and cause no write",
+      "status": "passed",
+      "expected": "400 for missing expectedVersion/clientMutationId and for malformed clientMutationId; S1-D2-P1 remains open at version 1",
+      "actual": {
+        "missingStatus": 400,
+        "malformedStatus": 400,
+        "after": {
+          "holderId": null,
+          "version": 1
+        }
+      },
+      "durationMs": 18
+    },
+    {
+      "id": "BEH-03",
+      "category": "BEH",
+      "title": "Qualification, closed shelter and existing holder are enforced on v2 claims without side effects",
+      "status": "passed",
+      "expected": "403 for unqualified V01 on S3-D2-P2; 409 for closed S1-D7-P4 and for occupied S2-D2-P1; each version/holder unchanged",
+      "actual": [
+        {
+          "shiftId": "S3-D2-P2",
+          "status": 403,
+          "errorCode": "NOT_QUALIFIED",
+          "before": {
+            "holderId": null,
+            "version": 1
+          },
+          "after": {
+            "holderId": null,
+            "version": 1
+          }
+        },
+        {
+          "shiftId": "S1-D7-P4",
+          "status": 409,
+          "errorCode": "SHIFT_CLOSED",
+          "before": {
+            "holderId": null,
+            "version": 1
+          },
+          "after": {
+            "holderId": null,
+            "version": 1
+          }
+        },
+        {
+          "shiftId": "S2-D2-P1",
+          "status": 409,
+          "errorCode": "SHIFT_TAKEN",
+          "before": {
+            "holderId": "V03",
+            "version": 2
+          },
+          "after": {
+            "holderId": "V03",
+            "version": 2
+          }
+        }
+      ],
+      "durationMs": 21
+    },
+    {
+      "id": "BEH-04",
+      "category": "BEH",
+      "title": "Daily limit still allows two claims and rejects the third with no side effect",
+      "status": "passed",
+      "expected": "V06 can claim S2-D1-P2 and S2-D1-P3 on D1, third S2-D1-P4 is 409 and stays open version 1",
+      "actual": {
+        "first": [
+          200,
+          2
+        ],
+        "second": [
+          200,
+          2
+        ],
+        "third": 409,
+        "thirdAfter": {
+          "holderId": null,
+          "version": 1
+        }
+      },
+      "durationMs": 8
+    },
+    {
+      "id": "BEH-05",
+      "category": "BEH",
+      "title": "Overlapping day/slot at another shelter is rejected without write",
+      "status": "passed",
+      "expected": "V09 claims S2-D2-P3 then S3-D2-P3 succeeds only once; second is 409 and S3 shift remains version 1, holder null",
+      "actual": {
+        "first": 200,
+        "second": 409,
+        "secondCode": "SHIFT_OVERLAP",
+        "after": {
+          "holderId": null,
+          "version": 1
+        }
+      },
+      "durationMs": 6
+    },
+    {
+      "id": "BEH-06",
+      "category": "BEH",
+      "title": "Releasing a shift held by someone else is rejected without write",
+      "status": "passed",
+      "expected": "V06 releasing S2-D2-P1 (holder V03, version 2) is 409; holder/version unchanged",
+      "actual": {
+        "status": 409,
+        "code": "NOT_HOLDER",
+        "holderId": "V03",
+        "version": 2
+      },
+      "durationMs": 4
+    },
+    {
+      "id": "BEH-07",
+      "category": "BEH",
+      "title": "A valid v2 claim increments version and returns a truthful receipt",
+      "status": "passed",
+      "expected": "V04 claims S1-D2-P1 with expectedVersion 1: 200 receipt fields match request, holder V04, version 2, parseable acceptedAt",
+      "actual": {
+        "status": 200,
+        "receipt": {
+          "mutationId": "api-v04-claim-0001",
+          "action": "claim",
+          "shiftId": "S1-D2-P1",
+          "volunteerId": "V04",
+          "holderId": "V04",
+          "version": 2,
+          "acceptedAt": "2026-12-23T03:17:11.354Z"
+        },
+        "roster": {
+          "holderId": "V04",
+          "holderName": "麦冬",
+          "version": 2
+        }
+      },
+      "durationMs": 4
+    },
+    {
+      "id": "BEH-08",
+      "category": "BEH",
+      "title": "Stale claim version is rejected with 409 STALE_VERSION and current holder",
+      "status": "passed",
+      "expected": "S1-D2-P1 at version 2; V08 claim with expectedVersion 1 is 409 code STALE_VERSION, error.current={version:2,holderId:V04,holderName:麦冬}, roster unchanged",
+      "actual": {
+        "status": 409,
+        "code": "STALE_VERSION",
+        "current": {
+          "shiftId": "S1-D2-P1",
+          "version": 2,
+          "holderId": "V04",
+          "holderName": "麦冬"
+        },
+        "after": {
+          "holderId": "V04",
+          "version": 2
+        }
+      },
+      "durationMs": 3
+    },
+    {
+      "id": "BEH-09",
+      "category": "BEH",
+      "title": "Stale release version is rejected with 409 STALE_VERSION and no write",
+      "status": "passed",
+      "expected": "V04 release of S1-D2-P1 with expectedVersion 1 is 409 STALE_VERSION; actual holder V04 and version 2 remain",
+      "actual": {
+        "status": 409,
+        "code": "STALE_VERSION",
+        "after": {
+          "holderId": "V04",
+          "version": 2
+        }
+      },
+      "durationMs": 4
+    },
+    {
+      "id": "BEH-10",
+      "category": "BEH",
+      "title": "Replaying the same key and payload five times returns the original receipt and writes once",
+      "status": "passed",
+      "expected": "five replays all 200 with receipt deep-equal to original; roster S1-D2-P1 still version 2 holder V04",
+      "actual": {
+        "replayStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "sameReceipt": true,
+        "acceptedAt": "2026-12-23T03:17:11.354Z",
+        "after": {
+          "holderId": "V04",
+          "version": 2
+        }
+      },
+      "durationMs": 10
+    },
+    {
+      "id": "BEH-11",
+      "category": "BEH",
+      "title": "Receipt replay and committed state survive a full server restart",
+      "status": "passed",
+      "expected": "after SIGTERM/restart on same DB: same-key replay is 200 original receipt; S1-D2-P1 stays holder V04 version 2; V06 prior claims persist",
+      "actual": {
+        "status": 200,
+        "sameReceipt": true,
+        "persisted": [
+          {
+            "shiftId": "S1-D2-P1",
+            "holderId": "V04",
+            "version": 2
+          },
+          {
+            "shiftId": "S2-D1-P2",
+            "holderId": "V06",
+            "version": 2
+          }
+        ]
+      },
+      "durationMs": 668
+    },
+    {
+      "id": "BEH-12",
+      "category": "BEH",
+      "title": "Reusing a successful key for a different payload is rejected and cannot overwrite or hide the original receipt",
+      "status": "passed",
+      "expected": "V04 release S1-D2-P1 version 2 with original key is 409 IDEMPOTENCY_PAYLOAD_MISMATCH, state stays holder V04 version 2; original claim replay still returns original receipt",
+      "actual": {
+        "mismatchStatus": 409,
+        "mismatchCode": "IDEMPOTENCY_PAYLOAD_MISMATCH",
+        "after": {
+          "holderId": "V04",
+          "version": 2
+        },
+        "originalReplayStatus": 200
+      },
+      "durationMs": 4
+    },
+    {
+      "id": "BEH-13",
+      "category": "BEH",
+      "title": "Six concurrent identical requests share exactly one accepted write and an identical receipt",
+      "status": "passed",
+      "expected": "V08 fires 6 simultaneous S1-D2-P4 claims (version 1, same key); all 200, all receipts deep-equal holder V08 version 2, roster version 2",
+      "actual": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "identicalReceipt": true,
+        "acceptedAt": "2026-12-23T03:17:12.047Z",
+        "after": {
+          "holderId": "V08",
+          "version": 2
+        }
+      },
+      "durationMs": 10
+    },
+    {
+      "id": "BEH-14",
+      "category": "BEH",
+      "title": "Different volunteers may safely use the same clientMutationId without interfering",
+      "status": "passed",
+      "expected": "V05 claim S1-D3-P1 and V07 claim S3-D3-P1 with identical key both 200; receipts differ by volunteer/shift; both held at version 2",
+      "actual": {
+        "sharedKey": "api-shared-key-0001",
+        "first": {
+          "volunteerId": "V05",
+          "shiftId": "S1-D3-P1",
+          "version": 2
+        },
+        "second": {
+          "volunteerId": "V07",
+          "shiftId": "S3-D3-P1",
+          "version": 2
+        }
+      },
+      "durationMs": 6
+    },
+    {
+      "id": "BEH-15",
+      "category": "BEH",
+      "title": "Ten races of two volunteers on one version produce exactly one winner and one STALE_VERSION",
+      "status": "passed",
+      "expected": "in each of 10 fresh-DB rounds, V03 vs V06 claim S2-D1-P1 at version 1 concurrently: statuses are one 200 + one 409 STALE_VERSION; final holder is winner at version 2",
+      "actual": {
+        "rounds": 10,
+        "allExactlyOneWinner": true,
+        "details": [
+          {
+            "round": 1,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 2,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 3,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 4,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 5,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 6,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 7,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 8,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 9,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          },
+          {
+            "round": 10,
+            "statuses": [
+              200,
+              409
+            ],
+            "winner": "V03",
+            "loserCode": "STALE_VERSION",
+            "final": {
+              "holderId": "V03",
+              "version": 2
+            }
+          }
+        ]
+      },
+      "durationMs": 6907
+    },
+    {
+      "id": "BEH-16",
+      "category": "BEH",
+      "title": "A valid release increments version, clears the holder and cannot be repeated by a non-holder",
+      "status": "passed",
+      "expected": "after restart on main DB, V04 release S1-D2-P1 version 2: 200 receipt holderId null version 3; roster free version 3; another release 409 unchanged",
+      "actual": {
+        "releaseStatus": 200,
+        "receipt": {
+          "mutationId": "api-v04-release-0001",
+          "action": "release",
+          "shiftId": "S1-D2-P1",
+          "volunteerId": "V04",
+          "holderId": null,
+          "version": 3,
+          "acceptedAt": "2026-12-23T03:17:19.642Z"
+        },
+        "after": {
+          "holderId": null,
+          "version": 3
+        },
+        "repeatStatus": 409,
+        "finalVersion": 3
+      },
+      "durationMs": 679
+    },
+    {
+      "id": "UI-01",
+      "category": "UI",
+      "title": "1440 desktop renders the weekly grid, selector, tabs and nine volunteers without page overflow",
+      "status": "passed",
+      "expected": "1440x900: role=grid visible, 28 S1 shift buttons, 9 volunteer options, tabs visible, no horizontal document overflow",
+      "actual": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "grid": true,
+        "visibleS1": 28,
+        "volunteers": 9,
+        "scrollWidth": 1440
+      },
+      "durationMs": 94
+    },
+    {
+      "id": "UI-02",
+      "category": "UI",
+      "title": "Desktop exposes all three shelters and keyboard-accessible shelter toggles",
+      "status": "passed",
+      "expected": "clicking the 观叶棚 and 越冬棚 toggle buttons shows 28 S2 / 28 S3 shift buttons respectively, then 育芽棚 returns to 28 S1",
+      "actual": {
+        "visiblePerShelter": {
+          "S2": 28,
+          "S3": 28,
+          "S1": 28
+        }
+      },
+      "durationMs": 132
+    },
+    {
+      "id": "UI-03",
+      "category": "UI",
+      "title": "1280 desktop keeps the weekly grid usable without horizontal scrolling",
+      "status": "passed",
+      "expected": "1280x900: grid visible, 28 S1 buttons inside viewport horizontally, document scrollWidth <= 1280; screenshot board-1280.png",
+      "actual": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "grid": true,
+        "shifts": 28,
+        "scrollWidth": 1280
+      },
+      "durationMs": 332
+    },
+    {
+      "id": "UI-04",
+      "category": "UI",
+      "title": "390 mobile shows a real mobile layout with 7 day controls, 12 cards across all shelters and a fixed action dock",
+      "status": "passed",
+      "expected": "390x844: desktop grid hidden; mobile cards visible for 2026-12-28: exactly 12 (4 per S1/S2/S3); 7 day buttons; fixed bottom dock guidance/action present",
+      "actual": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "gridVisible": false,
+        "cards": 12,
+        "days": 7,
+        "byShelter": {
+          "S1": 4,
+          "S2": 4,
+          "S3": 4
+        }
+      },
+      "durationMs": 103
+    },
+    {
+      "id": "UI-05",
+      "category": "UI",
+      "title": "390 mobile: every visible interactive control is at least 44x44, fits horizontally, and the selected-shift action is hit-testable",
+      "status": "passed",
+      "expected": "390x844 after selecting S1-D1-P2: all interactive controls width/height >=44 and within viewport; action button 领取该班次 in viewport, >=44, elementFromPoint hits it",
+      "actual": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "htmlScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "visibleInteractive": 23,
+        "smallest": [
+          {
+            "text": "当前志工",
+            "width": 288,
+            "height": 44
+          },
+          {
+            "text": "2026-12-28 周一",
+            "width": 45.1,
+            "height": 58
+          },
+          {
+            "text": "2026-12-29 周二",
+            "width": 45.1,
+            "height": 58
+          }
+        ],
+        "selectedAction": {
+          "rect": {
+            "x": 12,
+            "y": 782,
+            "width": 366,
+            "height": 52,
+            "bottom": 834
+          },
+          "inViewport": true,
+          "hitSelf": true,
+          "hitText": "领取该班次"
+        }
+      },
+      "durationMs": 124
+    },
+    {
+      "id": "UI-06",
+      "category": "UI",
+      "title": "640 tablet/mobile breakpoint stays overflow-free and touch-sized",
+      "status": "passed",
+      "expected": "640x844: card layout visible, 12 D1 cards, all interactive controls >=44 and within 640, no page horizontal scroll; screenshot board-640.png",
+      "actual": {
+        "viewport": {
+          "width": 640,
+          "height": 844
+        },
+        "htmlScrollWidth": 640,
+        "bodyScrollWidth": 640,
+        "visibleInteractive": 23,
+        "smallest": [
+          {
+            "text": "当前志工",
+            "width": 538,
+            "height": 44
+          },
+          {
+            "text": "排班周视图",
+            "width": 304,
+            "height": 46
+          },
+          {
+            "text": "历史班次",
+            "width": 304,
+            "height": 46
+          }
+        ]
+      },
+      "durationMs": 484
+    },
+    {
+      "id": "UI-07",
+      "category": "UI",
+      "title": "Five mobile claims and five mobile releases reach the desktop UI within 1000 ms of each 2xx receipt",
+      "status": "passed",
+      "expected": "V05 taps claim then release on 5 S1 shifts; desktop (V04) accessible names update to V05/白榆 and back to 可领取; each latency receipt->desktop DOM <=1000 ms",
+      "actual": {
+        "claims": [
+          {
+            "id": "S1-D2-P2",
+            "deviceLatencyMs": 30.1,
+            "serverVersion": 2
+          },
+          {
+            "id": "S1-D2-P3",
+            "deviceLatencyMs": 205.1,
+            "serverVersion": 2
+          },
+          {
+            "id": "S1-D2-P4",
+            "deviceLatencyMs": 199.7,
+            "serverVersion": 2
+          },
+          {
+            "id": "S1-D3-P1",
+            "deviceLatencyMs": 99.7,
+            "serverVersion": 2
+          },
+          {
+            "id": "S1-D3-P2",
+            "deviceLatencyMs": 91.3,
+            "serverVersion": 2
+          }
+        ],
+        "releases": [
+          {
+            "id": "S1-D2-P2",
+            "deviceLatencyMs": 195.8,
+            "serverVersion": 3
+          },
+          {
+            "id": "S1-D2-P3",
+            "deviceLatencyMs": 190.3,
+            "serverVersion": 3
+          },
+          {
+            "id": "S1-D2-P4",
+            "deviceLatencyMs": 191.6,
+            "serverVersion": 3
+          },
+          {
+            "id": "S1-D3-P1",
+            "deviceLatencyMs": 205.6,
+            "serverVersion": 3
+          },
+          {
+            "id": "S1-D3-P2",
+            "deviceLatencyMs": 95.7,
+            "serverVersion": 3
+          }
+        ],
+        "maxClaimMs": 205.1,
+        "maxReleaseMs": 205.6
+      },
+      "durationMs": 3094
+    },
+    {
+      "id": "UI-08",
+      "category": "UI",
+      "title": "A desktop claim and release also sync back to the open mobile view within 1000 ms",
+      "status": "passed",
+      "expected": "V04 clicks claim then release on S1-D4-P2; mobile (V05) D4 card shows V04/麦冬 then 可领取 within 1000 ms of each 2xx receipt",
+      "actual": {
+        "id": "S1-D4-P2",
+        "claimLatencyMs": 104.4,
+        "releaseLatencyMs": 103.5
+      },
+      "durationMs": 383
+    },
+    {
+      "id": "UI-09",
+      "category": "UI",
+      "title": "Desktop keyboard grid supports all four arrow directions with a visible focus ring and Enter/Space actions",
+      "status": "passed",
+      "expected": "focus S1-D1-P1: ArrowDown/Right/Up/Left visits P2/D2P2/D2P1 and returns; computed focus ring width >=2px; Enter claims S1-D1-P2 version2, Space releases version3; focus stays on the button",
+      "actual": {
+        "directions": [
+          "ArrowDown",
+          "ArrowRight",
+          "ArrowUp",
+          "ArrowLeft",
+          "ArrowDown"
+        ],
+        "focusStyle": {
+          "outlineStyle": "solid",
+          "outlineWidth": 3,
+          "boxShadow": "none",
+          "label": "S1-D1-P2 育芽棚 2026-12-28 11:00–14:00 可领取"
+        },
+        "claimVersion": 2,
+        "releaseVersion": 3
+      },
+      "durationMs": 104
+    },
+    {
+      "id": "REG-01",
+      "category": "REG",
+      "title": "Existing desktop history table remains available and still lists V01 four completed entries",
+      "status": "passed",
+      "expected": "as V01 the 历史班次 tab shows one table with header plus 4 data rows for 2026-12-21/23/24/26, each with shelter, slot, 3 hours and 已完成",
+      "actual": {
+        "rows": 4,
+        "latestRow": "2026-12-26 观叶棚 11:00–14:00 3 小时 已完成"
+      },
+      "durationMs": 276
+    },
+    {
+      "id": "REG-02",
+      "category": "REG",
+      "title": "Desktop CSV export keeps the exact legacy filename pattern, BOM, header and four-row order/content",
+      "status": "passed",
+      "expected": "download qiya-history-V01.csv: UTF-8 BOM + legacy header + four CRLF rows newest-first with original completed timestamps",
+      "actual": {
+        "filename": "qiya-history-V01.csv",
+        "bom": true,
+        "bytes": 265,
+        "lines": 5
+      },
+      "durationMs": 150
+    },
+    {
+      "id": "REG-03",
+      "category": "REG",
+      "title": "Mobile history view remains reachable and its export control is touch-sized in the card layout",
+      "status": "passed",
+      "expected": "390x844 as V01: history tab shows 4 data rows, export button visible, all visible interactive controls >=44 and within viewport, no horizontal overflow, no fixed week dock",
+      "actual": {
+        "dataRows": 4,
+        "controls": 4,
+        "largestTouchTargetCheck": "all >=44",
+        "scrollWidth": 390
+      },
+      "durationMs": 797
+    },
+    {
+      "id": "UI-10",
+      "category": "UI",
+      "title": "Offline claim is honest: pending only, cached view remains, no success claim, database unchanged",
+      "status": "failed",
+      "expected": "browser goes offline as V05 on S1-D5-P2; UI shows 待同步/尚未确认, never 已确认领取; API roster keeps holder null version 1; queued POST carries clientMutationId + expectedVersion 1",
+      "actual": false,
+      "error": "no queued POST captured",
+      "durationMs": 557
+    },
+    {
+      "id": "UI-11",
+      "category": "UI",
+      "title": "Pending mutation survives an offline reload and closing/reopening the browser page",
+      "status": "failed",
+      "expected": "while offline, reload then close and reopen page: cached shell renders, D5 card still 待同步, action offers 重试同步, DB still unchanged",
+      "actual": null,
+      "error": "UI-10 must have queued a mutation",
+      "durationMs": 1
+    },
+    {
+      "id": "UI-12",
+      "category": "UI",
+      "title": "Reconnect replays the same clientMutationId, reports a truthful 409 holder conflict and lets the user reselect then claim",
+      "status": "failed",
+      "expected": "while offline V08 claims S1-D5-P2 (version 2); on reconnect the queued V05 POST repeats the original clientMutationId/expectedVersion 1, gets 409; role=alert names V08 云实, offers 刷新名单 and 重新选择 (>=44px); reselect clears it; V05 then claims S1-D5-P3 successfully",
+      "actual": null,
+      "error": "offline body missing",
+      "durationMs": 2
+    }
+  ],
+  "artifacts": [
+    "evidence",
+    "evidence/ui",
+    "evidence/ui/board-1280.png",
+    "evidence/ui/board-1440.png",
+    "evidence/ui/board-390.png",
+    "evidence/ui/board-640.png",
+    "evidence/ui/history-390.png",
+    "evidence/ui/history-export-V01.csv",
+    "evidence/ui/offline-reconnect.trace.zip",
+    "logs",
+    "logs/build.log",
+    "logs/install.log",
+    "logs/server.log",
+    "stdout.log"
+  ]
+}

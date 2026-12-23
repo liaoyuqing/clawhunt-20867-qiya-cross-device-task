@@ -1,0 +1,9 @@
+QIYA independent verifier | label=pos-copy-live | target=<TARGET> | started=2026-12-23T07:51:31.715Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=1399
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=10157
+
+STARTUP calls=14 attempts=14 failedOrRetryAttempts=0
+SUMMARY total=33 passed=33 failed=0 exitCode=0 durationMs=45303

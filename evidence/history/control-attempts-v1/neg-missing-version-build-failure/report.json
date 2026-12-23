@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "verifier": "qiya-duty-independent-verifier",
+  "label": "neg-missing-version",
+  "startedAt": "2026-12-23T03:08:32.577Z",
+  "durationMs": 10208,
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "win32",
+    "arch": "x64",
+    "playwright": "1.66.1",
+    "pnpm": "11.28.5"
+  },
+  "target": "<TARGET>",
+  "database": "isolated temporary SQLite files created by the target API",
+  "setup": [
+    {
+      "step": "pnpm install --frozen-lockfile",
+      "exitCode": 0,
+      "durationMs": 3722,
+      "log": "logs/install.log"
+    },
+    {
+      "step": "pnpm build",
+      "exitCode": 2,
+      "durationMs": 6468,
+      "log": "logs/build.log"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "exitCode": 1
+  },
+  "assertions": [
+    {
+      "id": "SETUP/ENV",
+      "category": "ENV",
+      "title": "Verifier setup and target startup completed",
+      "status": "failed",
+      "expected": "install/build/start succeed and suites execute",
+      "actual": null,
+      "error": "Error: build exited 2; see logs/build.log\n    at <REPO>/verifier/run.mjs:59:33",
+      "durationMs": null
+    }
+  ],
+  "artifacts": [
+    "logs",
+    "logs/build.log",
+    "logs/install.log"
+  ]
+}

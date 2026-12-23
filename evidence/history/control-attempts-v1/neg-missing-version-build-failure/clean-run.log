@@ -1,0 +1,9 @@
+QIYA independent verifier | label=neg-missing-version | target=<TARGET> | started=2026-12-23T03:08:32.577Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=3722
+SETUP build: pnpm build
+SETUP build exit=2 durationMs=6468
+[FAIL] SETUP/ENV Error: build exited 2; see logs/build.log
+
+SUMMARY total=1 passed=0 failed=1 exitCode=1 durationMs=10208

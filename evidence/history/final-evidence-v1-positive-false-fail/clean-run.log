@@ -1,0 +1,8 @@
+QIYA independent verifier | label=pos-polling-alt-layout | target=<TARGET> | started=2026-12-23T03:16:58.215Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=5032
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=7420
+
+SUMMARY total=31 passed=28 failed=3 exitCode=1 durationMs=33394

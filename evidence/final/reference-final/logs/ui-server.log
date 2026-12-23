@@ -1,0 +1,7 @@
+
+--- start ui port=60216 ---
+qiya-api v2 listening on port 60216
+
+--- startup ui attempt=1 port=60216 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---

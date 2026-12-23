@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="title desc">
+  <title id="title">栖芽 QIYA 原创合成标志</title>
+  <desc id="desc">暖光圆底上的一枚新芽与两道弧形苗床；为本合成题包从零手写的几何图形。</desc>
+  <defs>
+    <radialGradient id="warm" cx="42%" cy="36%" r="72%"><stop offset="0" stop-color="#fdf2d8"/><stop offset="1" stop-color="#f3bd78"/></radialGradient>
+  </defs>
+  <circle cx="80" cy="80" r="74" fill="url(#warm)"/>
+  <circle cx="80" cy="80" r="74" fill="none" stroke="#9a5b32" stroke-width="3"/>
+  <path d="M24 118 Q80 101 136 118" fill="none" stroke="#6d4c35" stroke-width="5" stroke-linecap="round"/>
+  <path d="M34 132 Q80 120 126 132" fill="none" stroke="#9a5b32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M80 113 C78 92 80 74 84 56" fill="none" stroke="#35705c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M82 79 C59 76 47 62 44 43 C65 43 82 55 82 79 Z" fill="#559a72"/>
+  <path d="M84 69 C88 46 104 34 124 34 C121 53 108 67 84 69 Z" fill="#2f7e68"/>
+  <path d="M48 48 Q64 59 77 73 M119 39 Q102 49 89 64" fill="none" stroke="#255c49" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="114" cy="104" r="5" fill="#fff6db" opacity=".85"/>
+</svg>

@@ -1,0 +1,5 @@
+QIYA independent verifier | label=initial-legacy-baseline | target=<TARGET> | started=2026-12-23T08:03:02.885Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+
+STARTUP calls=4 attempts=4 failedOrRetryAttempts=0
+SUMMARY total=33 passed=10 failed=23 exitCode=1 durationMs=133723

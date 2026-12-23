@@ -1,0 +1,17 @@
+# Dependencies and generated build/test outputs (never commit these)
+node_modules/
+dist/
+.vite/
+.turbo/
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+verifier/reports/
+data/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!/.env.example

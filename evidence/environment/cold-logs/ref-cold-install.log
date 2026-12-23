@@ -1,0 +1,22 @@
+$ pnpm install --frozen-lockfile --store-dir <PNPM_STORE>
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +159
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: <PNPM_STORE>\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 159, reused 0, downloaded 142, added 37
+Progress: resolved 159, reused 0, downloaded 159, added 159, done
+.../node_modules/better-sqlite3 install$ prebuild-install || node-gyp rebuild --release
+.../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+.../node_modules/better-sqlite3 install: Done
+
+Done in 3.7s using pnpm v11.28.5
+
+--- stderr ---
+
+--- exit code=0 durationMs=4051 ---

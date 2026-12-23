@@ -1,0 +1,21 @@
+
+--- start api port=58335 ---
+qiya-api legacy-v1 listening on port 58335
+
+--- startup api attempt=1 port=58335 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-0 port=58347 ---
+qiya-api legacy-v1 listening on port 58347
+
+--- startup api-race-0 attempt=1 port=58347 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-release port=58355 ---
+qiya-api legacy-v1 listening on port 58355
+
+--- startup api-release attempt=1 port=58355 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---

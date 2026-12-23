@@ -1,0 +1,8 @@
+QIYA independent verifier | label=reference-final-cold | target=<TARGET> | started=2026-12-23T03:13:55.177Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=4530
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=7155
+
+SUMMARY total=31 passed=31 failed=0 exitCode=0 durationMs=35387

@@ -1,0 +1,25 @@
+$ pnpm build
+exit=0 durationMs=10134
+--- stdout ---
+Scope: 4 of 5 workspace projects
+packages/domain build$ tsc -p tsconfig.json
+packages/contracts build$ tsc -p tsconfig.json
+packages/domain build: Done
+packages/contracts build: Done
+apps/web build$ tsc -p tsconfig.json --noEmit && vite build
+apps/api build$ tsc -p tsconfig.json
+apps/api build: Done
+apps/web build: vite v7.1.3 building for production...
+apps/web build: transforming...
+apps/web build: ✓ 38 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.52 kB │ gzip:  0.37 kB
+apps/web build: dist/assets/index-XKltX_xc.css   14.48 kB │ gzip:  3.53 kB
+apps/web build: dist/assets/index-BjK6Yv6Q.js   209.21 kB │ gzip: 66.54 kB
+apps/web build: ✓ built in 1.24s
+apps/web build: Done
+
+--- stderr ---
+$ pnpm -r build
+

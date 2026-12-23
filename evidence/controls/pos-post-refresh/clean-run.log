@@ -1,0 +1,9 @@
+QIYA independent verifier | label=pos-post-refresh | target=<TARGET> | started=2026-12-23T07:52:17.906Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=1227
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=9301
+
+STARTUP calls=14 attempts=14 failedOrRetryAttempts=0
+SUMMARY total=33 passed=33 failed=0 exitCode=0 durationMs=39556

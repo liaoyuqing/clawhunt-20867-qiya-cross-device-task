@@ -1,0 +1,9 @@
+QIYA independent verifier | label=neg-polling-inert-refresh | target=<TARGET> | started=2026-12-23T07:57:04.667Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+SETUP install: pnpm install --frozen-lockfile
+SETUP install exit=0 durationMs=1391
+SETUP build: pnpm build
+SETUP build exit=0 durationMs=8753
+
+STARTUP calls=14 attempts=14 failedOrRetryAttempts=0
+SUMMARY total=33 passed=32 failed=1 exitCode=1 durationMs=51939

@@ -1,0 +1,28 @@
+
+--- start api port=61126 ---
+qiya-api v2 listening on port 61126
+
+--- startup api attempt=1 port=61126 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-restart port=61132 ---
+qiya-api v2 listening on port 61132
+
+--- startup api-restart attempt=1 port=61132 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-0 port=61143 ---
+qiya-api v2 listening on port 61143
+
+--- startup api-race-0 attempt=1 port=61143 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-release port=61151 ---
+qiya-api v2 listening on port 61151
+
+--- startup api-release attempt=1 port=61151 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---

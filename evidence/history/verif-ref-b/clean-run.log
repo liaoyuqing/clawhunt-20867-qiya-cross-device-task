@@ -1,0 +1,4 @@
+QIYA independent verifier | label=reference-b | target=<TARGET> | started=2026-12-23T02:57:06.570Z
+node=v22.22.2 platform=win32 arch=x64 playwright=1.66.1
+
+SUMMARY total=31 passed=27 failed=4 exitCode=1 durationMs=36209

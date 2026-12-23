@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T08:05:48.455650+00:00",
+  "generatedBy": "AsterCode delivery-20867",
+  "subject": "Public Playwright trace re-packaging for environment-path hygiene (revision candidate, final 33 assertions)",
+  "scope": "Only evidence trace ZIP copies changed; verifier/reference source, report assertions, event ordering/numeric values, screenshots and CSV are unchanged. Raw private archives were not edited.",
+  "normalization": {
+    "tags": [
+      "<REPO>",
+      "<TARGET>",
+      "<WORK>",
+      "<LOCAL_ROOT>",
+      "<HOME>",
+      "<TMP>",
+      "<PNPM_STORE>"
+    ],
+    "rules": [
+      "native Windows absolute roots in JSON string values",
+      "forward-slash, percent-encoded and file URI roots in text"
+    ],
+    "preserve": [
+      "relative source filenames",
+      "error type and remaining stack text",
+      "JSON/NDJSON parsing, event order and all non-replaced values",
+      "intrinsic loopback host/port, browser resource hashes and generated trace metadata"
+    ]
+  },
+  "summary": {
+    "archives": 3,
+    "totalDecompressedEntries": 608,
+    "unchangedDecompressedEntries": 604,
+    "changedTextEntries": 4,
+    "crcFailures": 0,
+    "residualLocalPathTokens": 0,
+    "allJsonLinesParsed": true,
+    "objectsEqualAfterNormalization": true,
+    "unchangedEntriesByteEqual": true,
+    "repackedPayloadsVerified": true
+  },
+  "archives": {
+    "evidence/environment/cold-reference-empty-store/evidence/ui/offline-reconnect.trace.zip": {
+      "originalArchiveSha256": "802e5b20e80b7c65fed35689b645b1dc6b5cc4805496ed2b0247e56e0eb6d1fe",
+      "correctedArchiveSha256": "cb0de82076023b552f85e288eb6a2b42b0e357cb4e75d2c72a87d084d5790038",
+      "originalBytes": 11304272,
+      "correctedBytes": 11296167,
+      "entries": 278,
+      "unchangedDecompressedEntries": 277,
+      "changedEntries": [
+        {
+          "entry": "trace.stacks",
+          "file": "cold-ref/trace.stacks",
+          "lines": 1,
+          "parsedJsonLines": 1,
+          "nonJsonLines": 0,
+          "changedStrings": 4,
+          "replacements": 4,
+          "oldBytes": 34052,
+          "newBytes": 33848,
+          "oldSha256": "2359d4fcbd016994e2ccb750cede68f8c6590c8eda8b23e0693614a95cf161c0",
+          "newSha256": "36e99293e80d60a560c83da03fa9c95ab17fee7d10995d663e827943477033fb",
+          "allLinesParsed": true,
+          "changed": true
+        }
+      ],
+      "crcBadEntry": null,
+      "residualLocalPathTokens": 0
+    },
+    "evidence/environment/initial-legacy-baseline/evidence/ui/offline-reconnect.trace.zip": {
+      "originalArchiveSha256": "42ea70aac916831069f1846ea7139471b662be00bdda03fafb4e396847ec9519",
+      "correctedArchiveSha256": "c29078de90dea8ab45333dac80efa33e02ae40ab1066520d7c6cc8f7087b55eb",
+      "originalBytes": 1232644,
+      "correctedBytes": 1231988,
+      "entries": 50,
+      "unchangedDecompressedEntries": 48,
+      "changedEntries": [
+        {
+          "entry": "trace.trace",
+          "file": "initial/trace.trace",
+          "lines": 1249,
+          "parsedJsonLines": 1249,
+          "nonJsonLines": 0,
+          "changedStrings": 5,
+          "replacements": 10,
+          "oldBytes": 831843,
+          "newBytes": 831363,
+          "oldSha256": "6554c1c2e90eee11ec5290f3eeafb2258be83c4e3809feecbfba2e9dd9496b42",
+          "newSha256": "2cc47c83d5387a9216e3145d0e09aa14cc0ac88c20e7403dc0db45398c05966c",
+          "allLinesParsed": true,
+          "changed": true
+        },
+        {
+          "entry": "trace.stacks",
+          "file": "initial/trace.stacks",
+          "lines": 1,
+          "parsedJsonLines": 1,
+          "nonJsonLines": 0,
+          "changedStrings": 4,
+          "replacements": 4,
+          "oldBytes": 39469,
+          "newBytes": 39265,
+          "oldSha256": "ac1b2d5edcde9d687e3916972e399002696960241e6ea14fd9068c0ca80afb26",
+          "newSha256": "e14725184759b6623faddaad4457bf1dd81b7d27d03babcdfbd54fd27376db90",
+          "allLinesParsed": true,
+          "changed": true
+        }
+      ],
+      "crcBadEntry": null,
+      "residualLocalPathTokens": 0
+    },
+    "evidence/final/reference-final/evidence/ui/offline-reconnect.trace.zip": {
+      "originalArchiveSha256": "a43e6922dd84901e0a8e4b690aa4e136446a4347bfa47f98459992fcd01a57b4",
+      "correctedArchiveSha256": "6ede5601fc698b688302167e763df42c82557e4aa8710a1bbb76de9e3e05759b",
+      "originalBytes": 11371518,
+      "correctedBytes": 11363467,
+      "entries": 280,
+      "unchangedDecompressedEntries": 279,
+      "changedEntries": [
+        {
+          "entry": "trace.stacks",
+          "file": "reference/trace.stacks",
+          "lines": 1,
+          "parsedJsonLines": 1,
+          "nonJsonLines": 0,
+          "changedStrings": 4,
+          "replacements": 4,
+          "oldBytes": 34052,
+          "newBytes": 33848,
+          "oldSha256": "34d312a47872407f89fea3cc3d0f585fff9a635642a3cd67d4b45a76e4053bd2",
+          "newSha256": "c42a1e8d6243b2698c2037d3e35ec0afe96b4ed9f891ddd11c88d86641c97da0",
+          "allLinesParsed": true,
+          "changed": true
+        }
+      ],
+      "crcBadEntry": null,
+      "residualLocalPathTokens": 0
+    }
+  },
+  "validation": {
+    "zipCrc": "Python zipfile.ZipFile.testzip() returned None for all repacked staged archives.",
+    "entryPayload": "Every repacked entry decompressed and read back successfully; entries without a normalization hit keep original decompressed bytes exactly.",
+    "semanticCheck": "Each changed JSON/NDJSON line was parsed before and after; objects compared equal after applying the same string-level normalization.",
+    "residualScan": "Decoded text of every repacked entry scanned for local path tokens; count in summary.residualLocalPathTokens.",
+    "notClaimed": "No claim about byte-identical ZIP container metadata or entry order; raw private archives are not modified."
+  },
+  "privateOriginals": {
+    "rawArchivesUnmodified": true,
+    "rawReferenceRun": "r3-evidence/reference-final (private)",
+    "rawColdReferenceRun": "r3-cold-evidence/ref-report (private)",
+    "rawColdInitialRun": "r3-cold-evidence/ws-report (private)"
+  }
+}

@@ -1,0 +1,91 @@
+
+--- start api port=57739 ---
+qiya-api v2 listening on port 57739
+
+--- startup api attempt=1 port=57739 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-restart port=57747 ---
+qiya-api v2 listening on port 57747
+
+--- startup api-restart attempt=1 port=57747 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-0 port=57759 ---
+qiya-api v2 listening on port 57759
+
+--- startup api-race-0 attempt=1 port=57759 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-1 port=57767 ---
+qiya-api v2 listening on port 57767
+
+--- startup api-race-1 attempt=1 port=57767 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-2 port=64512 ---
+qiya-api v2 listening on port 64512
+
+--- startup api-race-2 attempt=1 port=64512 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-3 port=64520 ---
+qiya-api v2 listening on port 64520
+
+--- startup api-race-3 attempt=1 port=64520 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-4 port=56964 ---
+qiya-api v2 listening on port 56964
+
+--- startup api-race-4 attempt=1 port=56964 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-5 port=56972 ---
+qiya-api v2 listening on port 56972
+
+--- startup api-race-5 attempt=1 port=56972 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-6 port=56979 ---
+qiya-api v2 listening on port 56979
+
+--- startup api-race-6 attempt=1 port=56979 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-7 port=56986 ---
+qiya-api v2 listening on port 56986
+
+--- startup api-race-7 attempt=1 port=56986 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-8 port=56995 ---
+qiya-api v2 listening on port 56995
+
+--- startup api-race-8 attempt=1 port=56995 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-race-9 port=57004 ---
+qiya-api v2 listening on port 57004
+
+--- startup api-race-9 attempt=1 port=57004 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
+
+--- start api-release port=57013 ---
+qiya-api v2 listening on port 57013
+
+--- startup api-release attempt=1 port=57013 outcome=healthy ---
+
+--- exit code=null signal=SIGTERM ---
